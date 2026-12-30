@@ -1,0 +1,22 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tools/validate-skill.py --all > /tmp/skill-validation.log
+      - run: python tools/validate-agentskills.py --strict
+      - run: python tools/lint-descriptions.py --all --stats
+      - run: python tools/detect-collisions.py --max-unreviewed 60
+      - run: python tools/generate-index.py --check
+      - run: python tools/test_portability.py

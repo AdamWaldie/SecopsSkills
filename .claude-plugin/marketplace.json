@@ -1,0 +1,24 @@
+{
+  "name": "secops-skills",
+  "owner": {
+    "name": "Adam Waldie"
+  },
+  "metadata": {
+    "description": "976 English cybersecurity skills.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "secops-skills",
+      "source": "./",
+      "description": "976 English cybersecurity skills.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Adam Waldie"
+      },
+      "category": "security",
+      "homepage": "https://github.com/AdamWaldie/SecopsSkills",
+      "repository": "https://github.com/AdamWaldie/SecopsSkills"
+    }
+  ]
+}
